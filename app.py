@@ -5,11 +5,12 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    answer = None
     if request.method == "POST":
         # TODO: Get query from form and get answer
+        query = request.form.get("query")
+        answer = answer_question(query)
         
-        return render_template("index.html")
+        return render_template("index.html", answer=answer)
     else:
         return render_template("index.html")
 

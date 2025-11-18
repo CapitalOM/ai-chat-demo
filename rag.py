@@ -19,22 +19,23 @@ def retrieve_relevant_chunks(query, k=3):
     ).data[0].embedding
 
     # Fetch chunks
-    db.execute("") # TODO: Fetch all chunks and embeddings
+    db.execute("SELECT content, embedding FROM chunks") # TODO: Fetch all chunks and embeddings
     rows = db.fetchall()
 
     scored = []
     for content, blob in rows:
         emb = np.frombuffer(blob, dtype=np.float32)
         
-        score = "" # TODO: Compute cosine similarity between q_emb and emb
+        score = cosine_similarity(q_emb, emb) # TODO: Compute cosine similarity between q_emb and emb
         # TODO: Append (score, content) to scored
+        scored.append((score, content))
 
     scored.sort(reverse=True)
     return [c for _, c in scored[:k]]
 
 def answer_question(query):
-    chunks = "" # TODO: retrieve relevant chunks
-    context = "" # TODO: combine chunks into context
+    chunks = retrieve_relevant_chunks(query) # TODO: retrieve relevant chunks
+    context = "\n\n".join(chunks) # TODO: combine chunks into context
 
     prompt = f"""
     Use ONLY the information in the context below to answer the question.

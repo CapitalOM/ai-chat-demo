@@ -17,12 +17,26 @@ db = conn.cursor()
 db.execute("DROP TABLE IF EXISTS chunks")
 
 # TODO: create table
-QUERY = """"""
+QUERY = """
+CREATE TABLE chunks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    content TEXT,
+    embedding BLOB
+)
+"""
 db.execute(QUERY)
 
 # TODO: insert chunks
 # 1. Embed each chunk
 # 2. Store content and embedding in DB
+for chunk in chunks:
+    emb = client.embeddings.create(
+        model="text-embedding-3-small",
+        input=chunk
+    ).data[0].embedding
+    emb_bytes = np.array(emb, dtype=np.float32).tobytes()
+    db.execute("INSERT INTO chunks (content, embedding) VALUES (?, ?)", 
+              (chunk, sqlite3.Binary(emb_bytes)))
 
 conn.commit()
 conn.close()

@@ -1,10 +1,22 @@
 <!doctype html>
 <html>
-  <body style="font-family: sans-serif; max-width: 700px; margin: auto;">
+
+<body style="font-family: sans-serif; max-width: 700px; margin: auto;">
     <h1>RAG Chatbot</h1>
 
     <!-- TODO: Add form for user query -->
+    <form method="POST">
+        <input name="query" placeholder="Ask something..." style="width: 400px; padding: 8px;">
+        <button style="padding: 8px 12px;">Ask</button>
+    </form>
 
     <!-- TODO: Add answer display -->
-  </body>
+    {% if answer %}
+    <h3>Answer:</h3>
+    <div style="padding: 10px; background: #f2f2f2;">
+        {{ answer }}
+    </div>
+    {% endif %}
+</body>
+
 </html>
